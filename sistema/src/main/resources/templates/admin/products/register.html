@@ -1,0 +1,132 @@
+<!doctype html>
+<html
+xmlns:th="https://thymeleaf.org" 
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+   
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"></link>
+   
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+      <img src="https://png.pngtree.com/png-clipart/20250106/original/pngtree-fiery-blue-wolf-logo-png-image_19678568.png" alt="Bootstrap" width="30" height="24">
+    </a>
+    <a class="navbar-brand" href="#">Sellfy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+    <div class="container my-4">
+        <form action="/saveProduct" th:object="${product}" method="POST">
+            <div class="form-group">
+            
+            	<input type="hidden" id="id" th:field="*{id}">
+            	
+            		<div class="col-mb-3">
+						<label for="name" class="form-label">Nome Produto:</label>
+		                <input type="text" required class="form-control" id="name" th:field="*{name}">
+            		</div>
+            		
+            		<div class="col-mb-3">
+	            		<label for="barcode" class="form-label">Código Barras:</label>
+	                	<input type="text" required class="form-control" id="barcode" th:field="*{barcode}">
+            		</div>
+            		
+            		<div class="col-mb-3">
+		                <label for="unitMeasurement" class="form-label">Unidade de Medida:</label> 
+		                <input type="text" required class="form-control" id="unitMeasurement" th:field="*{unitMeasurement}">           		
+            		</div>           		
+          
+            	<div class="row g-3 mb-3">
+   					<div class="col-md-4">
+		                <label for="stock" class="form-label">Estoque:</label>
+		                <input type="number" required class="form-control" id="stock" th:field="*{stock}">
+   					</div> 
+   					        	
+   					<div class="col-md-4">
+		                <label for="costPrice" class="form-label">Preço de Custo:</label>
+		                <input type="number" required class="form-control" id="costPrice" th:field="*{costPrice}">
+   					</div>  
+   					       	
+   					<div class="col-md-4">
+		                <label for="sellingPrice" class="form-label">Preço de Venda:</label>
+		                <input type="number" required class="form-control" id="sellingPrice" th:field="*{sellingPrice}">
+   					</div> 
+            	</div>
+
+              	<div class="row g-3 mb-3">
+		            <div class="col-md-6">
+		                <label for="profit" class="form-label">Lucro:</label>
+		                <input type="number" required class="form-control" id="profit" th:field="*{profit}">
+		            </div>
+		
+		            <div class="col-md-6">
+		                <label for="markup" class="form-label">Margem de Lucro:</label>
+		                <input type="number" required class="form-control" id="markup" th:field="*{markup}">
+		            </div>
+        		</div>
+			</div>
+		
+		<div>
+	        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+	        <a class="btn btn-secondary" href="/productList"><i class="fa-solid fa-list-ul"></i> Listar</a>
+	        <a class="btn btn-danger" href="/admin"><i class="fa-solid fa-share"></i> Voltar</a>				
+		</div>
+				
+    	</form>
+    </div>
+	
+	<script 
+	  src="https://code.jquery.com/jquery-3.7.1.min.js" 
+	  integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" 
+	  crossorigin="anonymous"></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
+      
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"></script>
+      
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+      integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+      crossorigin="anonymous"></script>
+      
+    <script 
+    	src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" 
+    	integrity="sha512-pHVGpX7F/27yZ0ISY+VVjyULApbDlD0/X0rgGbTqCE7WFW5MezNTWG/dnhtbBuICzsd0WQPgpE4REBLv+UqChw==" 
+    	crossorigin="anonymous" 
+    	referrerpolicy="no-referrer"></script>
+    	
+  </body>
+</html>
