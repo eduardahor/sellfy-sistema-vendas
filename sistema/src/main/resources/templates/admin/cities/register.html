@@ -59,7 +59,7 @@ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 				
 				<div class="mb-3">
 	                <label>Estado:</label>
-	                <select th:field="*{state}" class="form-select" required>
+	                <select th:field="*{stateId}" class="form-select" required>
 	                	<option value="">Selecione um estado...</option>
 	                	<option th:each="est : ${stateList}" th:value="${est.id}" th:text="${est.name}"></option>
 	                </select>					

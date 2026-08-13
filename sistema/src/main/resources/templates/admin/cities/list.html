@@ -61,7 +61,7 @@ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 			<td th:text="${city.id}"/>
 			<td th:text="${city.name}"/>
 			<td th:text="${city.cep}"/>
-			<td th:text="${city.state.name}"/>
+			<td th:text="${city.stateName}"/>
 			<td colspan="2"> 
 				<a th:href="@{/cityEdit/{id}(id=${city.id})}"><i class="fa-regular fa-pen-to-square"></i></a>
 				<a th:href="@{/cityRemove/{id}(id=${city.id})}" th:method="delete"><i class="fa-solid fa-trash-can" style="color: rgb(165, 1, 45);"></i></a>

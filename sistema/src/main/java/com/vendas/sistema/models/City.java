@@ -55,8 +55,4 @@ public class City implements Serializable {
 		this.state = state;
 	}
 
-	public static long getSerialversionuid() {
-		return serialVersionUID;
-	}
-	
 }
